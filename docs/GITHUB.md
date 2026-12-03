@@ -128,6 +128,6 @@ GitHub → dein Repository → **Releases** → *Draft a new release* → Tag `v
 - **Private Repositories:** Releases sind dann auch nur für dich (und eingeladene Personen) sichtbar.
 - **Versionsnummer in der App:** kommt beim automatischen Build aus dem Tag (`v1.2.0` → 1.2.0). Tags immer größer wählen als die letzte Version, sonst bietet das Auto-Update sie nicht an.
 - **Auto-Update braucht ein öffentliches Repository** und ein Release mit der Datei `SliceMate.exe`.
-- **Lizenz:** im Projekt liegt die MIT-Lizenz (jeder darf es nutzen und verändern, ohne Gewähr). Wenn du das nicht
-  möchtest, die Datei `LICENSE` vor dem Hochladen löschen oder ersetzen.
+- **Lizenz:** GPL-3.0 (Datei `LICENSE`). Jeder darf SliceMate nutzen und verändern; wer eine veränderte Version
+  weitergibt, muss deren Code ebenfalls offenlegen. Der Copyright-Hinweis steht in der README.
 - **Nie hochladen:** API-Schlüssel, `BambuStudio.conf` oder Dateien aus `%APPDATA%` – die enthalten Zugangsdaten.

@@ -97,6 +97,12 @@ Siehe `bambu-mcp/README.md`.
 
 ## Lizenz und Hinweis
 
-MIT-Lizenz, siehe `LICENSE`. SliceMate ist ein unabhängiges Projekt und steht in keiner Verbindung zu Bambu Lab
+Copyright © 2026 ssssonnyyyy
+
+SliceMate ist freie Software unter der **GNU General Public License v3.0** (siehe `LICENSE`): Du darfst es nutzen,
+verändern und weitergeben. Wer eine veränderte Version weitergibt, muss deren Quellcode ebenfalls unter der GPL-3.0
+offenlegen. Es gibt keine Gewährleistung.
+
+SliceMate ist ein unabhängiges Projekt und steht in keiner Verbindung zu Bambu Lab
 oder Anthropic. „Bambu Lab“ und „Bambu Studio“ sind Marken ihrer Inhaber. Nutzung auf eigene Gefahr – Einstellungen
 vor dem Druck in der Bambu-Studio-Vorschau prüfen.
