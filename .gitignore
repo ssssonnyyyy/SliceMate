@@ -1,0 +1,26 @@
+# Build-Ergebnisse (die fertige .exe kommt als Release auf GitHub, nicht ins Repository)
+dist/
+build/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Lokale Werkzeug-Einstellungen
+.claude/
+.vscode/
+.idea/
+
+# Testreste / Slicer-Ausgaben
+result.json
+*.gcode
+*_Claude.3mf
+*_gedreht*.3mf
+*_x[0-9]*.3mf
+
+# Windows
+Thumbs.db
+desktop.ini

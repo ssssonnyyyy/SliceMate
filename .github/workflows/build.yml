@@ -1,0 +1,58 @@
+name: SliceMate.exe bauen
+
+# Läuft, wenn ein Versions-Tag (z.B. v1.1.0) hochgeladen wird, oder per Hand unter "Actions".
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pakete installieren
+        run: pip install -r requirements.txt
+
+      - name: Version und Update-Quelle eintragen
+        shell: pwsh
+        run: |
+          $repo = "${{ github.repository }}"
+          $u = Get-Content app/updater.py -Raw
+          $u = $u -replace 'REPO = "[^"]*"', "REPO = `"$repo`""
+          [IO.File]::WriteAllText("app/updater.py", $u)
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+            $a = Get-Content app/app.py -Raw
+            $a = $a -replace 'VERSION = "[^"]*"', "VERSION = `"$v`""
+            [IO.File]::WriteAllText("app/app.py", $a)
+            Write-Host "Version $v"
+          }
+
+      - name: Kern-Module prüfen
+        run: python -c "import sys; sys.path.insert(0, 'bambu-mcp'); import bambu_mcp, bambu_analyze, bambu_strength, bambu_slice"
+
+      - name: SliceMate.exe bauen
+        shell: cmd
+        run: app\build.bat
+
+      - name: Als Build-Ergebnis ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: SliceMate
+          path: dist/SliceMate.exe
+
+      - name: Release mit der .exe anlegen (nur bei Versions-Tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SliceMate.exe
+          generate_release_notes: true

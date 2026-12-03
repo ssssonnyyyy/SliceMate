@@ -1,0 +1,118 @@
+{
+  "info": "Richtwerte nach Herstellerangaben (Stand 2026). Angaben auf der Rolle bzw. im aktuellen Datenblatt haben Vorrang. Fehlende Werte (Lüfter, Volumenfluss usw.) kommen aus dem Generic-Profil der Filamentart.",
+  "fields": "t = Düsentemperatur min/max, temp = empfohlen, bed = Bett min/max, bed_rec = empfohlen (texturierte PEI-Platte), density = g/cm³, base = Filamentart in Bambu Studio, flow = max. Volumenfluss mm³/s (nur wenn bekannt)",
+  "vendors": [
+    {"vendor": "Polymaker", "products": [
+      {"name": "PolyTerra PLA", "type": "PLA", "base": "PLA", "t": [190, 230], "temp": 210, "bed": [25, 60], "bed_rec": 55, "density": 1.31, "note": "matt"},
+      {"name": "PolyLite PLA", "type": "PLA", "base": "PLA", "t": [190, 230], "temp": 210, "bed": [25, 60], "bed_rec": 55, "density": 1.17},
+      {"name": "PolyLite PLA Pro", "type": "PLA", "base": "PLA", "t": [190, 230], "temp": 215, "bed": [25, 60], "bed_rec": 55, "density": 1.17},
+      {"name": "PolySonic PLA", "type": "PLA", "base": "PLA High Speed", "t": [190, 230], "temp": 220, "bed": [25, 60], "bed_rec": 55, "density": 1.24, "note": "High-Speed"},
+      {"name": "PolyLite PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [70, 80], "bed_rec": 75, "density": 1.25},
+      {"name": "PolyLite ABS", "type": "ABS", "base": "ABS", "t": [245, 265], "temp": 255, "bed": [90, 105], "bed_rec": 100, "density": 1.04},
+      {"name": "PolyLite ASA", "type": "ASA", "base": "ASA", "t": [240, 260], "temp": 250, "bed": [75, 95], "bed_rec": 90, "density": 1.07},
+      {"name": "PolyFlex TPU95", "type": "TPU", "base": "TPU", "t": [210, 230], "temp": 220, "bed": [25, 60], "bed_rec": 40, "density": 1.22}
+    ]},
+    {"vendor": "eSUN", "products": [
+      {"name": "PLA+", "type": "PLA", "base": "PLA", "t": [205, 225], "temp": 215, "bed": [60, 80], "bed_rec": 60, "density": 1.23},
+      {"name": "ePLA-Matte", "type": "PLA", "base": "PLA", "t": [210, 230], "temp": 220, "bed": [45, 60], "bed_rec": 55, "density": 1.25, "note": "matt"},
+      {"name": "eSilk-PLA", "type": "PLA", "base": "PLA Silk", "t": [190, 210], "temp": 205, "bed": [45, 60], "bed_rec": 55, "density": 1.23, "note": "Silk"},
+      {"name": "ePLA-HS", "type": "PLA", "base": "PLA High Speed", "t": [190, 230], "temp": 220, "bed": [45, 65], "bed_rec": 55, "density": 1.24, "note": "High-Speed"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [75, 90], "bed_rec": 75, "density": 1.27},
+      {"name": "ABS+", "type": "ABS", "base": "ABS", "t": [230, 270], "temp": 250, "bed": [95, 110], "bed_rec": 100, "density": 1.04},
+      {"name": "eTPU-95A", "type": "TPU", "base": "TPU", "t": [210, 230], "temp": 220, "bed": [25, 60], "bed_rec": 40, "density": 1.20}
+    ]},
+    {"vendor": "Sunlu", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [200, 230], "temp": 210, "bed": [50, 65], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA+", "type": "PLA", "base": "PLA", "t": [205, 230], "temp": 215, "bed": [50, 65], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA Matte", "type": "PLA", "base": "PLA", "t": [200, 230], "temp": 215, "bed": [50, 65], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "Silk PLA+", "type": "PLA", "base": "PLA Silk", "t": [205, 230], "temp": 215, "bed": [50, 65], "bed_rec": 55, "density": 1.24, "note": "Silk"},
+      {"name": "High Speed PLA", "type": "PLA", "base": "PLA High Speed", "t": [200, 230], "temp": 220, "bed": [50, 65], "bed_rec": 55, "density": 1.24, "note": "High-Speed"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [70, 85], "bed_rec": 75, "density": 1.27},
+      {"name": "ABS", "type": "ABS", "base": "ABS", "t": [230, 260], "temp": 245, "bed": [95, 110], "bed_rec": 100, "density": 1.04},
+      {"name": "TPU", "type": "TPU", "base": "TPU", "t": [210, 230], "temp": 220, "bed": [40, 60], "bed_rec": 45, "density": 1.21}
+    ]},
+    {"vendor": "Elegoo", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 210, "bed": [45, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA+", "type": "PLA", "base": "PLA", "t": [205, 230], "temp": 215, "bed": [45, 60], "bed_rec": 55, "density": 1.23},
+      {"name": "Rapid PLA+", "type": "PLA", "base": "PLA High Speed", "t": [190, 230], "temp": 220, "bed": [45, 60], "bed_rec": 55, "density": 1.22, "note": "High-Speed"},
+      {"name": "Matte PLA", "type": "PLA", "base": "PLA", "t": [190, 230], "temp": 215, "bed": [45, 60], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "Silk PLA", "type": "PLA", "base": "PLA Silk", "t": [190, 230], "temp": 215, "bed": [45, 60], "bed_rec": 55, "density": 1.24, "note": "Silk"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [70, 80], "bed_rec": 75, "density": 1.27},
+      {"name": "Rapid PETG", "type": "PETG", "base": "PETG", "t": [230, 260], "temp": 245, "bed": [70, 80], "bed_rec": 75, "density": 1.27, "note": "High-Speed"},
+      {"name": "TPU 95A", "type": "TPU", "base": "TPU", "t": [210, 230], "temp": 220, "bed": [40, 60], "bed_rec": 45, "density": 1.21}
+    ]},
+    {"vendor": "Overture", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 205, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA Professional", "type": "PLA", "base": "PLA", "t": [200, 230], "temp": 215, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "Matte PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 210, "bed": [50, 60], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [70, 80], "bed_rec": 75, "density": 1.27},
+      {"name": "ABS", "type": "ABS", "base": "ABS", "t": [240, 260], "temp": 250, "bed": [90, 110], "bed_rec": 100, "density": 1.04},
+      {"name": "TPU", "type": "TPU", "base": "TPU", "t": [210, 230], "temp": 220, "bed": [25, 60], "bed_rec": 40, "density": 1.21}
+    ]},
+    {"vendor": "Prusament", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [205, 225], "temp": 215, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA Blend", "type": "PLA", "base": "PLA", "t": [205, 225], "temp": 215, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [240, 260], "temp": 250, "bed": [70, 90], "bed_rec": 80, "density": 1.27},
+      {"name": "ASA", "type": "ASA", "base": "ASA", "t": [250, 270], "temp": 260, "bed": [100, 110], "bed_rec": 105, "density": 1.07},
+      {"name": "PC Blend", "type": "PC", "base": "PC", "t": [265, 285], "temp": 275, "bed": [100, 115], "bed_rec": 110, "density": 1.22}
+    ]},
+    {"vendor": "Extrudr", "products": [
+      {"name": "PLA NX2", "type": "PLA", "base": "PLA", "t": [200, 230], "temp": 215, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "GreenTEC Pro", "type": "PLA", "base": "PLA", "t": [200, 230], "temp": 215, "bed": [0, 60], "bed_rec": 55, "density": 1.35, "note": "Biopolymer"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [60, 80], "bed_rec": 75, "density": 1.29}
+    ]},
+    {"vendor": "Das Filament", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [70, 85], "bed_rec": 75, "density": 1.27},
+      {"name": "ASA", "type": "ASA", "base": "ASA", "t": [240, 260], "temp": 250, "bed": [90, 110], "bed_rec": 100, "density": 1.07}
+    ]},
+    {"vendor": "3DJake", "products": [
+      {"name": "ecoPLA", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "ecoPLA Matt", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [40, 60], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [70, 85], "bed_rec": 75, "density": 1.27}
+    ]},
+    {"vendor": "Fiberlogy", "products": [
+      {"name": "Easy PLA", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "Easy PETG", "type": "PETG", "base": "PETG", "t": [220, 240], "temp": 235, "bed": [70, 90], "bed_rec": 80, "density": 1.27},
+      {"name": "ASA", "type": "ASA", "base": "ASA", "t": [245, 265], "temp": 255, "bed": [90, 100], "bed_rec": 95, "density": 1.07}
+    ]},
+    {"vendor": "Fillamentum", "products": [
+      {"name": "PLA Extrafill", "type": "PLA", "base": "PLA", "t": [190, 210], "temp": 205, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [70, 90], "bed_rec": 80, "density": 1.27},
+      {"name": "ASA Extrafill", "type": "ASA", "base": "ASA", "t": [245, 265], "temp": 255, "bed": [90, 110], "bed_rec": 100, "density": 1.07}
+    ]},
+    {"vendor": "Creality", "products": [
+      {"name": "Hyper PLA", "type": "PLA", "base": "PLA High Speed", "t": [190, 230], "temp": 220, "bed": [45, 65], "bed_rec": 55, "density": 1.24, "note": "High-Speed"},
+      {"name": "CR-PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 205, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "Hyper PETG", "type": "PETG", "base": "PETG", "t": [230, 260], "temp": 245, "bed": [70, 80], "bed_rec": 75, "density": 1.27, "note": "High-Speed"},
+      {"name": "CR-ABS", "type": "ABS", "base": "ABS", "t": [230, 260], "temp": 245, "bed": [80, 100], "bed_rec": 100, "density": 1.04}
+    ]},
+    {"vendor": "Anycubic", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 230], "temp": 210, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA+", "type": "PLA", "base": "PLA", "t": [205, 230], "temp": 215, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "High Speed PLA", "type": "PLA", "base": "PLA High Speed", "t": [190, 230], "temp": 220, "bed": [50, 60], "bed_rec": 55, "density": 1.24, "note": "High-Speed"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [230, 250], "temp": 240, "bed": [70, 80], "bed_rec": 75, "density": 1.27}
+    ]},
+    {"vendor": "Jayo", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [50, 65], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA+", "type": "PLA", "base": "PLA", "t": [205, 225], "temp": 215, "bed": [50, 65], "bed_rec": 55, "density": 1.24},
+      {"name": "PLA Matte", "type": "PLA", "base": "PLA", "t": [200, 220], "temp": 210, "bed": [50, 65], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 245], "temp": 235, "bed": [70, 85], "bed_rec": 75, "density": 1.27}
+    ]},
+    {"vendor": "Eryone", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 205, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "Matte PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 210, "bed": [50, 60], "bed_rec": 55, "density": 1.28, "note": "matt"},
+      {"name": "Silk PLA", "type": "PLA", "base": "PLA Silk", "t": [200, 220], "temp": 210, "bed": [50, 60], "bed_rec": 55, "density": 1.24, "note": "Silk"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [60, 80], "bed_rec": 75, "density": 1.27}
+    ]},
+    {"vendor": "Geeetech", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 205, "bed": [40, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "Silk PLA", "type": "PLA", "base": "PLA Silk", "t": [190, 220], "temp": 210, "bed": [40, 60], "bed_rec": 55, "density": 1.24, "note": "Silk"},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 240], "temp": 230, "bed": [70, 80], "bed_rec": 75, "density": 1.27}
+    ]},
+    {"vendor": "Kingroon", "products": [
+      {"name": "PLA", "type": "PLA", "base": "PLA", "t": [190, 220], "temp": 205, "bed": [50, 60], "bed_rec": 55, "density": 1.24},
+      {"name": "PETG", "type": "PETG", "base": "PETG", "t": [220, 250], "temp": 235, "bed": [70, 80], "bed_rec": 75, "density": 1.27}
+    ]}
+  ]
+}
