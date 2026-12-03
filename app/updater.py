@@ -41,9 +41,24 @@ def can_self_update() -> bool:
     return bool(getattr(sys, "frozen", False))
 
 
+def _ssl_context():
+    """Zertifikate über Windows prüfen (wie der Browser). Die in die .exe gepackte Python-Version kennt sonst
+    fehlende Zwischenzertifikate und Firmen-/VPN-Zertifikate (z.B. Cloudflare WARP) nicht."""
+    import ssl
+    try:
+        import truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except Exception:  # noqa: BLE001
+        return ssl.create_default_context()
+
+
+def _open(req, timeout):
+    return urllib.request.urlopen(req, timeout=timeout, context=_ssl_context())
+
+
 def _get_json(url: str, timeout: int = 10) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _open(req, timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -53,14 +68,22 @@ def check(current: str) -> dict:
     if not configured():
         out["error"] = "Kein Update-Repository eingetragen."
         return out
-    try:
-        rel = _get_json(f"https://api.github.com/repos/{REPO}/releases/latest")
-    except urllib.error.HTTPError as e:
-        out["error"] = "Noch keine Version veröffentlicht." if e.code == 404 else f"GitHub antwortet nicht ({e.code})."
+    rel = None
+    for attempt in range(2):
+        try:
+            rel = _get_json(f"https://api.github.com/repos/{REPO}/releases/latest")
+            break
+        except urllib.error.HTTPError as e:
+            out["error"] = "Noch keine Version veröffentlicht." if e.code == 404 else f"GitHub antwortet nicht ({e.code})."
+            return out
+        except Exception as e:  # noqa: BLE001
+            reason = getattr(e, "reason", None) or e
+            out["error"] = f"Keine Verbindung zu GitHub ({type(reason).__name__}: {str(reason)[:140]})."
+            if attempt == 0:
+                time.sleep(2)
+    if rel is None:
         return out
-    except Exception as e:  # noqa: BLE001
-        out["error"] = f"Keine Verbindung zu GitHub ({type(e).__name__})."
-        return out
+    out.pop("error", None)
     tag = rel.get("tag_name") or ""
     asset = next((a for a in rel.get("assets") or [] if a.get("name", "").lower() == ASSET.lower()), None)
     out.update(latest=tag.lstrip("vV"), notes=(rel.get("body") or "")[:4000], page=rel.get("html_url"),
@@ -88,7 +111,7 @@ def download(info: dict, progress=None) -> Path:
     h = hashlib.sha256()
     total = info.get("size") or 0
     done = 0
-    with urllib.request.urlopen(req, timeout=30) as r, open(tmp, "wb") as f:
+    with _open(req, 30) as r, open(tmp, "wb") as f:
         while True:
             chunk = r.read(1 << 16)
             if not chunk:

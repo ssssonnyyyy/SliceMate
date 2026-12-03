@@ -133,12 +133,13 @@ class Api:
         if not force and not s.get("auto_update", True):
             return {"available": False, "disabled": True, "current": VERSION}
         cache = s.get("update_cache") or {}
-        if (not force and cache.get("current") == VERSION
+        if (not force and cache.get("current") == VERSION and not cache.get("error")
                 and _t.time() - s.get("update_checked", 0) < updater.CHECK_EVERY_S):
             info = cache
         else:
             info = updater.check(VERSION)
-            if not info.get("error") or info.get("configured"):
+            # Nur erfolgreiche Antworten merken - ein Verbindungsfehler soll beim nächsten Mal neu versucht werden
+            if not info.get("error"):
                 s["update_checked"] = _t.time()
                 s["update_cache"] = info
                 cfg.save(s)
@@ -711,8 +712,12 @@ def _other_instances() -> list:
     """PIDs anderer SliceMate.exe (ohne diesen Prozess und seinen Starter)."""
     import subprocess
     try:
-        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SliceMate.exe", "/FO", "CSV", "/NH"],
-                             capture_output=True, text=True, timeout=10, creationflags=0x08000000).stdout
+        # Als Bytes lesen: tasklist schreibt in der Konsolen-Codepage (Umlaute, geschützte Leerzeichen) -
+        # mit text=True ging das Dekodieren schief und stdout war None.
+        raw = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SliceMate.exe", "/FO", "CSV", "/NH"],
+                             capture_output=True, stdin=subprocess.DEVNULL, timeout=10,
+                             creationflags=0x08000000).stdout or b""
+        out = raw.decode("ascii", errors="replace")
     except Exception:  # noqa: BLE001
         return []
     me = {os.getpid(), os.getppid()}
@@ -802,8 +807,17 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest()
         sys.exit(0)
+    if "--updatecheck" in sys.argv:
+        # Diagnose: Update-Suche ohne Fenster, Ergebnis nach %APPDATA%/SliceMate/updatecheck.json
+        cfg.DIR.mkdir(parents=True, exist_ok=True)
+        (cfg.DIR / "updatecheck.json").write_text(json.dumps(updater.check(VERSION), indent=1, ensure_ascii=False),
+                                                  encoding="utf-8")
+        sys.exit(0)
     try:
-        _single_instance()
+        try:
+            _single_instance()
+        except Exception:  # noqa: BLE001 - darf den Start nie verhindern
+            pass
         threading.Thread(target=updater.cleanup, daemon=True).start()
         main()
         # Fenster zu: sofort komplett beenden (auch wenn im Hintergrund noch etwas läuft)

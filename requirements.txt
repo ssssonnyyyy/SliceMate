@@ -1,6 +1,7 @@
 # SliceMate-App (Windows, Python 3.12)
 pywebview==6.2.1
 anthropic==2.7.0
+truststore>=0.10   # Zertifikate über Windows prüfen (Auto-Update)
 
 # Zum Bauen der SliceMate.exe
 pyinstaller>=6.10
